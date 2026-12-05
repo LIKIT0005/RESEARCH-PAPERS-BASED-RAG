@@ -23,4 +23,4 @@ def vector_store():
 
 if __name__ == "__main__":
     db = vector_store()
-    print("db sucess")
+    # print("db sucess")
