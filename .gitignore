@@ -1,3 +1,13 @@
-# 
-*.QR
-*.embeddingdatabase
+# Virtual environment
+.qr/
+.QR/
+
+# FAISS vector database
+/embeddingdatabase/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
