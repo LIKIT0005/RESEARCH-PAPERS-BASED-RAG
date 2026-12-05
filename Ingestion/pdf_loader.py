@@ -6,7 +6,7 @@ def loader():
       directory = Path(r"D:\QUANTUM-RAG\LiteratureSurvey")
       for doc in directory.glob("**/*.pdf"):      
         try:
-            print(f"file name :- {doc.name}")
+            # print(f"file name :- {doc.name}")
             loader = PyPDFLoader((doc))
             docs = loader.load()
                 

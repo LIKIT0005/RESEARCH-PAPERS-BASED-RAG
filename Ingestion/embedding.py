@@ -9,7 +9,7 @@ def embedding():
     
     vectors = embedding_model.embed_documents(texts)   
     
-    return vectors
+    return vectors,content
 
 
 if __name__ == "__main__":
