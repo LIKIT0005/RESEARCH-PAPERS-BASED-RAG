@@ -1,15 +1,19 @@
+from pathlib import Path
 from langchain_community.document_loaders import DirectoryLoader,PyPDFLoader
 
 def loader():
-    directoryload = DirectoryLoader(
-        path ="D:\\QUANTUM-RAG\\LiteratureSurvey",
-        glob= '**/*.pdf',
-        loader_cls=PyPDFLoader
-    )
-    document = directoryload.load()
-    
-    return document
-
+      document =[]
+      directory = Path(r"D:\QUANTUM-RAG\LiteratureSurvey")
+      for doc in directory.glob("**/*.pdf"):      
+        try:
+            print(f"file name :- {doc.name}")
+            loader = PyPDFLoader((doc))
+            docs = loader.load()
+                
+            document.extend(docs)
+        except Exception as e:
+            print(f"pdf name : {doc.name} {e}")
+        return document
 
 
     
