@@ -6,7 +6,7 @@ def query():
     return question
 
 
-def retriever():
+def retriever(question):
     embedding_model =  OllamaEmbeddings(model="nomic-embed-text")
     
     # allow_dangerous_deserialization this is used to reconstruct the mapping between vectors and corresponding chunks 
@@ -22,12 +22,12 @@ def retriever():
     
     context = context_retriver.invoke(question) 
     
-    for doc in context:
-        print("metadata:-",doc.metadata.get("source"))
-        print("Page:", doc.metadata.get("page_label"))
-        print("Context:", doc.page_content)
+    # for doc in context:
+    #     print("metadata:-",doc.metadata.get("source"))
+    #     print("Page:", doc.metadata.get("page_label"))
+    #     print("Context:", doc.page_content)
         
-    # return context
+    return context
 
 if __name__ == "__main__":
      retriever()
