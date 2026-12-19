@@ -6,13 +6,13 @@ from retrival.query import retriever
 
 parser = StrOutputParser()
 template = PromptTemplate(
-    """
+   template = """
     you are a reserch assistant answer from the given context and if you dont know then  say " i dont know " or " context insufficient "
     
     {context}
     question = {question}
     """,
-    input_variables= ['context','question']
+    input_variables=["context", "question"]
 )
 
 llm = ChatOllama(model = "llama3.2")
