@@ -17,7 +17,7 @@ def retriever():
     
     context_retriver = db.as_retriever(
         search_type = "mmr",
-        kwargs={"k":5,"lambda_mult":0.5,"search_k":20}
+        kwargs={"k":10,"lambda_mult":0.5,"search_k":20}
     )
     
     context = context_retriver.invoke(question) 
