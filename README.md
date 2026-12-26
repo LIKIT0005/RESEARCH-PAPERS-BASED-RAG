@@ -1,25 +1,26 @@
-# RESEARCH PAPERS BASED RAG PIPELINE
+# Research Papers-Based RAG Pipeline
 
-A Research Papers-Based RAG Pipeline that enables users to query and retrieve relevant information from Quantum Computing research papers using Retrieval-Augmented Generation (RAG). It leverages LangChain, FAISS and the nomic-embed-text embedding model to perform semantic search and generate context-aware answers using an LLM.
-Make the project description simplerHighlight my project’s main benefits
+A Python-based RAG application that lets users ask questions about Quantum Computing research papers and get relevant, context-based answers without manually searching through lengthy documents.
 
 ## Features
 
-- IMPLEMENTS RAG PIPELINE
-- USES FAISS VECTOR STORE
-- USES MMR[MAXIMUM MARGINAL RELEVANCE ] RETRIVAL 
+- Implements a complete Retrieval-Augmented Generation (RAG) pipeline.
+- Uses FAISS for efficient vector similarity search.
+- Implements MMR (Maximum Marginal Relevance) retrieval to retrieve relevant and diverse document chunks.
+- Enables question-answering across multiple research papers.
+- Uses locally hosted embeddings and an LLM through Ollama.
 
 ## Tech Stack
 
 - **Language:** Python
 - **Framework:** LangChain
-- **LLM:** 0LLAMA 3B
-- **Embeddings:** nomic-embed-text
-- **Vector Database:** FAISS
-- **Backend:** FastAPI (if applicable)
+- **LLM:** Llama 3 (via Ollama)
+- **Embedding Model:** nomic-embed-text
+- **Vector Store:** FAISS
 
 ## Architecture
 
+PDF Documents → Document Loading → Text Splitting → Embeddings → FAISS Vector Store → MMR Retrieval → LLM → Generated Answer
 
 ## Project Structure
 
@@ -50,7 +51,7 @@ python -m venv venv
 
 ### 3. Activate the environment
 
-Windows:
+**Windows:**
 
 ```bash
 venv\Scripts\activate
@@ -62,30 +63,43 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 5. Configure environment variables
+### 5. Configure Ollama
 
-Create a `.env` file and add the required API keys.
-DO NOT COMMIT API KEYS
+Install Ollama and download the required models:
+
+```bash
+ollama pull nomic-embed-text
+ollama pull llama3
+```
+
+Make sure Ollama is running before executing the application.
 
 ## Usage
-TO RUN THIS PROJECT 
-```
+
+Run the application:
+
+```bash
 python main.py
 ```
 
+Ask questions related to the ingested Quantum Computing research papers and receive context-based answers.
+
 ## Limitations
 
-THIS IS JUST AN IMPLEMENTATION OF RAG PIPELINE AND TO CHECK MY UNDERSTANDING, SO BECAUSE OF CHUNKING ENOUGH CONTEXT IS NOT GENARATED GIVE OUTPUT
+- This project was developed as a learning implementation to understand and explore the RAG pipeline.
+- The current text-based chunking strategy sometimes fails to preserve sufficient context, which can affect retrieval quality and answer accuracy.
+- Retrieval performance and answer quality can be improved further.
 
 ## Future Improvements
 
-- CONVERTING TEXT BASED RAG TO MULTI MODAL RAG
-- BETTER CHUNKING AND RETRIVAL PROCESS
-
+- Extend the existing text-based RAG pipeline into a Multimodal RAG system to process images, tables and other visual information in research papers.
+- Experiment with advanced chunking strategies to preserve contextual relationships.
+- Improve retrieval quality and relevance.
+- Evaluate the system using a more structured retrieval and answer-quality evaluation process.
 
 ## Author
 
 **ALS**
 
-- GitHub:   (https://github.com/LIKIT0005)
-- LinkedIn: (www.linkedin.com/in/likit-sai)
+- GitHub: [LIKIT0005](https://github.com/LIKIT0005)
+- LinkedIn: [likit-sai](https://www.linkedin.com/in/likit-sai/)
